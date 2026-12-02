@@ -760,7 +760,8 @@
   
   
   
-  <meta property="og:title" content="Free Online Web Tools | Daily Toolkit">
+  <link rel="canonical" href="https://dailytoolkit.xyz/">
+<meta property="og:title" content="Free Online Web Tools | Daily Toolkit">
 <meta property="og:description" content="Free online tools for PDF, images, calculators, text and everyday tasks. Fast, simple utilities with no signup required on Daily Toolkit.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dailytoolkit.xyz/">
@@ -770,8 +771,7 @@
 <meta name="twitter:title" content="Free Online Web Tools | Daily Toolkit">
 <meta name="twitter:description" content="Free online tools for PDF, images, calculators, text and everyday tasks. Fast, simple utilities with no signup required on Daily Toolkit.">
 <meta name="twitter:image" content="https://dailytoolkit.xyz/assets/preview.png">
-      <link rel="canonical" href="https://dailytoolkit.xyz/" />
-  </head>
+</head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 <symbol id="i-arrow-up" viewBox="0 0 384 512"><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol>
@@ -1170,6 +1170,9 @@
 // ── TOOLS DATA ──
 const allTools = [
   { name:"Age Calculator", desc:"Calculate age from date of birth", icon:"fas fa-birthday-cake", cat:"calculator", url:"tools/age-calculator" },
+  { name:"Due Date Calculator", desc:"Estimate pregnancy due date from last period", icon:"fas fa-calendar-check", cardIcon:'<svg class="icon card-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18M8 15l2.2 2.2L16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>', cat:"calculator", url:"tools/due-date-calculator" },
+  { name:"Days Between Dates Calculator", desc:"Calculate days between two calendar dates", icon:"fas fa-calendar-days", cardIcon:'<svg class="icon card-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="14" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 2v4M12.5 2v4M2.5 9h14M8 13h2M8 16h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="14" y="10" width="7.5" height="10" rx="1.5" fill="white" stroke="currentColor" stroke-width="1.6"/><path d="M16 13h3.5M16 16h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>', cat:"calculator", url:"tools/days-between-dates-calculator" },
+  { name:"Month Calculator", desc:"Count complete months and remaining days", icon:"fas fa-calendar-alt", cardIcon:'<svg class="icon card-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 2.5v4M17 2.5v4M3 9h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 13h2M11 13h2M15 13h2M7 17h2M11 17h2M15 17h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>', cat:"calculator", url:"tools/month-calculator" },
   { name:"BMI Calculator", desc:"Check body mass index in seconds", icon:"fas fa-weight", cat:"calculator", url:"tools/bmi-calculator" },
   { name:"Loan Calculator", desc:"Monthly payments & total interest", icon:"fas fa-calculator", cat:"calculator", url:"tools/loan-calculator" },
   { name:"Unit Converter", desc:"Convert measurement units easily", icon:"fas fa-ruler-combined", cat:"calculator", url:"tools/unit-converter" },
@@ -1228,7 +1231,7 @@ function renderTools() {
     noResult.style.display = 'none';
     grid.innerHTML = filtered.map(t => `
       <a href="${t.url}" class="tool-card-item" data-tool="${t.name.toLowerCase()}" aria-label="${t.name} - ${t.desc}">
-        <div class="tc-icon"><svg class="icon" aria-hidden="true"><use href="#i-${t.icon.split(' ').pop().replace('fa-','')}"></use></svg></div>
+        <div class="tc-icon">${t.cardIcon || `<svg class="icon" aria-hidden="true"><use href="#i-${t.icon.split(' ').pop().replace('fa-','')}"></use></svg>`}</div>
         <div class="tc-name">${t.name}</div>
         <div class="tc-desc">${t.desc}</div>
         <div class="tc-arrow" aria-hidden="true">Use Tool →</div>
