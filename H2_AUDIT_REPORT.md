@@ -2,7 +2,7 @@
 
 Multiple H2 headings are valid HTML and are not automatically changed. Only duplicate H2 text, missing/extra H1, and invalid heading-level jumps are flagged.
 
-Pages with multiple H2 headings: 59
+Pages with multiple H2 headings: 62
 Pages with duplicate H2 text: 0
 Pages with heading-structure issues: 1
 
@@ -36,7 +36,9 @@ Pages with heading-structure issues: 1
 | `tools/color-picker.html` | 1 | 6 | None | None |
 | `tools/compress-pdf.html` | 1 | 7 | None | None |
 | `tools/crypto-price-checker.html` | 1 | 2 | None | None |
+| `tools/days-between-dates-calculator.html` | 1 | 6 | None | None |
 | `tools/debt-payoff-calculator.html` | 1 | 10 | None | None |
+| `tools/due-date-calculator.html` | 1 | 6 | None | None |
 | `tools/ecommerce-profit-calculator.html` | 1 | 11 | None | None |
 | `tools/emoji-picker.html` | 1 | 2 | None | None |
 | `tools/freelancer-hourly-rate-calculator.html` | 1 | 10 | None | None |
@@ -52,6 +54,7 @@ Pages with heading-structure issues: 1
 | `tools/ip-finder.html` | 1 | 7 | None | None |
 | `tools/job-offer-comparison-calculator.html` | 1 | 11 | None | None |
 | `tools/loan-calculator.html` | 1 | 3 | None | None |
+| `tools/month-calculator.html` | 1 | 6 | None | None |
 | `tools/password-gen.html` | 1 | 9 | None | None |
 | `tools/pdf-merger.html` | 1 | 5 | None | None |
 | `tools/pdf-splitter.html` | 1 | 3 | None | None |
