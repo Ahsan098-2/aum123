@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Habit Tracker | Daily Toolkit</title>
+<meta name="description" content="Build better routines with a free 2027 habit tracker. Track daily completion, review monthly progress and save habits locally in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2027 Habit Tracker","url":"https://dailytoolkit.xyz/tools/2027-habit-tracker","applicationCategory":"ProductivityApplication","operatingSystem":"Any","description":"Build better routines with a free 2027 habit tracker. Track daily completion, review monthly progress and save habits locally in your browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--ink:#101010;--muted:#666;--gold:#c9a84c;--line:#e9e6de;--paper:#fff;--soft:#f8f7f3}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.top{border-bottom:1px solid var(--line);padding:16px 5%;display:flex;justify-content:space-between;align-items:center}.brand{font:700 1.25rem 'Playfair Display',serif}.brand span{color:var(--gold)}.top nav{display:flex;gap:20px;font-size:.86rem;color:var(--muted)}main{max-width:1000px;margin:0 auto;padding:48px 20px 70px}.eyebrow{color:#80651f;font-weight:700;text-transform:uppercase;letter-spacing:.13em;font-size:.72rem}h1,h2{font-family:'Playfair Display',Georgia,serif;line-height:1.2}h1{font-size:clamp(2rem,5vw,3.25rem);margin:10px 0}h2{font-size:1.5rem}.intro{color:var(--muted);max-width:720px}.panel{border:1px solid var(--line);border-radius:16px;padding:24px;margin:28px 0;background:#fff;box-shadow:0 10px 35px #00000008}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:150px}label{font-size:.82rem;font-weight:600;color:#444}input,select,button{font:inherit}input,select{width:100%;padding:12px;border:1px solid #dcd8ce;border-radius:9px;background:white;color:#111}button,.btn{border:0;border-radius:9px;background:#111;color:#fff;padding:12px 18px;font-weight:600;cursor:pointer}button:hover,.btn:hover{background:#80651f}.secondary{background:#f1eee5;color:#171717}.danger{background:#fff0ee;color:#9c2d20}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.stat{background:var(--soft);padding:16px;border-radius:12px}.stat strong{display:block;font-size:1.55rem}.muted{color:var(--muted)}.list{display:grid;gap:10px;margin-top:16px}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:10px}.item small{display:block;color:var(--muted)}.item-actions{display:flex;gap:7px;align-items:center}.item-actions button{padding:8px 11px}.progress{height:9px;background:#eee;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--gold);width:0}.note{background:#fbf8ee;border-left:3px solid var(--gold);padding:14px 16px;color:#5c512f;border-radius:0 9px 9px 0}.content{margin-top:40px}.content p,.content li{color:#555}.footer{border-top:1px solid var(--line);padding:24px 5%;text-align:center;color:var(--muted);font-size:.85rem}.footer a{margin:0 8px} @media(max-width:600px){.top nav{gap:10px;font-size:.75rem}.panel{padding:17px}main{padding-top:34px}.item{align-items:flex-start}.item-actions{flex-wrap:wrap}}
+
+/* Lightweight motion polish */
+@keyframes dtRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dtPop{0%{transform:scale(.94);opacity:.5}65%{transform:scale(1.035)}100%{transform:scale(1);opacity:1}}
+@keyframes dtGlow{0%,100%{box-shadow:0 0 0 0 #c9a84c00}50%{box-shadow:0 0 0 7px #c9a84c20}}
+@keyframes dtFlip{0%{transform:translateY(-7px);opacity:.35}100%{transform:translateY(0);opacity:1}}
+.panel{animation:dtRise .65s cubic-bezier(.2,.7,.2,1) both}
+.stat{animation:dtRise .55s both;transition:transform .25s,box-shadow .25s}
+.stat:nth-child(2){animation-delay:.08s}.stat:nth-child(3){animation-delay:.16s}.stat:nth-child(4){animation-delay:.24s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 8px 22px #0000000d}
+.progress span{transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.item{animation:dtRise .35s ease both}
+button{transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Cinematic motion graphics layer */
+.motion-hero{position:relative;isolation:isolate;overflow:hidden;margin:26px 0 30px;padding:26px 28px;border-radius:22px;background:radial-gradient(ellipse at 82% 15%,#8b6b2b55,transparent 34%),linear-gradient(120deg,#090b10,#17191e 58%,#292114);color:#fff;box-shadow:0 22px 55px #08080824}
+.motion-hero:before{content:"";position:absolute;inset:-60%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 35%,#d8b45b18 43%,transparent 52% 100%);animation:motionOrbit 18s linear infinite}
+.motion-hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.24;background-image:radial-gradient(#fff 0.7px,transparent .9px);background-size:23px 23px;mask-image:linear-gradient(90deg,transparent,#000)}
+.motion-kicker{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#e4c779;font-weight:800}
+.motion-head{font:600 clamp(1.45rem,3vw,2.25rem)/1.12 'Playfair Display',serif;margin:8px 0;color:#fff}
+.motion-copy{color:#d3d0c8;max-width:520px;font-size:.9rem;margin:0}
+.motion-flex{display:flex;align-items:center;justify-content:space-between;gap:22px;position:relative;z-index:1}
+.motion-ring{width:142px;height:142px;flex:0 0 142px;filter:drop-shadow(0 0 17px #c9a84c55);animation:ringFloat 4s ease-in-out infinite}
+.motion-ring circle{fill:none;stroke-width:8}
+.motion-ring .track{stroke:#ffffff20}
+.motion-ring .value{stroke:#e5c46c;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.motion-ring text{fill:#fff;text-anchor:middle;font:700 23px Inter,sans-serif}
+.motion-ring .ring-label{font-size:8px;fill:#d6cba9;letter-spacing:1px}
+.motion-bars{height:132px;display:flex;align-items:end;gap:9px;flex:0 0 44%;max-width:260px;padding:12px 14px;border:1px solid #ffffff20;border-radius:16px;background:#ffffff0a;backdrop-filter:blur(8px)}
+.motion-bars i{display:block;flex:1;height:var(--h);border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#f5d98b,#a77d2e);transform-origin:bottom;animation:barGrow 1.2s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d);box-shadow:0 0 17px #c9a84c35}
+.motion-orbit{position:absolute;width:260px;height:260px;border:1px solid #d7b76332;border-radius:50%;right:-95px;top:-120px;box-shadow:0 0 0 22px #d7b76308,0 0 0 48px #d7b76306;animation:orbitPulse 5s ease-in-out infinite}
+.motion-countdown{background:radial-gradient(ellipse at 50% 0%,#72552066,transparent 55%),linear-gradient(135deg,#07090e,#17191f 55%,#241b0c);border:1px solid #b8954c55;box-shadow:0 22px 70px #08080830}
+.motion-countdown .stats{gap:10px}
+.motion-countdown .stat{background:linear-gradient(145deg,#292a2d,#111318);border:1px solid #c9a84c66;color:#fff;box-shadow:inset 0 1px #ffffff16,0 12px 28px #0008;transform:perspective(500px) rotateX(3deg);animation:cardHover 4s ease-in-out infinite}
+.motion-countdown .stat:nth-child(2){animation-delay:.3s}.motion-countdown .stat:nth-child(3){animation-delay:.6s}.motion-countdown .stat:nth-child(4){animation-delay:.9s}
+.motion-countdown .stat strong{font-size:clamp(1.5rem,4vw,2.5rem);color:#f3d58c;text-shadow:0 0 18px #e2b95555;font-variant-numeric:tabular-nums}
+.motion-countdown .muted{color:#d5c9aa}
+.motion-countdown h2{color:#f6dfaa;text-shadow:0 0 28px #d9a93b55}
+.motion-countdown #countMessage{color:#d8d2c4}
+.motion-countdown button{position:relative;z-index:2}
+.motion-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.motion-hero>*:not(.motion-canvas){position:relative;z-index:1}
+@keyframes motionOrbit{to{transform:rotate(360deg)}}
+@keyframes ringFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes barGrow{from{transform:scaleY(.08);opacity:.2}to{transform:scaleY(1);opacity:1}}
+@keyframes orbitPulse{0%,100%{transform:scale(.94);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+@keyframes cardHover{0%,100%{transform:perspective(500px) rotateX(3deg) translateY(0)}50%{transform:perspective(500px) rotateX(0) translateY(-5px)}}
+@media(max-width:560px){.motion-hero{padding:21px 18px}.motion-ring{width:112px;height:112px;flex-basis:112px}.motion-flex{gap:12px}.motion-bars{height:100px;gap:5px;padding:8px}.motion-countdown .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){.motion-hero:before,.motion-ring,.motion-orbit,.motion-bars i,.motion-countdown .stat{animation:none!important}.motion-ring .value{transition:none}}
+</style><link rel="canonical" href="https://dailytoolkit.xyz/tools/2027-habit-tracker">
+<meta property="og:title" content="2027 Habit Tracker | Daily Toolkit">
+<meta property="og:description" content="Build better routines with a free 2027 habit tracker. Track daily completion, review monthly progress and save habits locally in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dailytoolkit.xyz/tools/2027-habit-tracker">
+<meta property="og:site_name" content="Daily Toolkit">
+<meta property="og:image" content="https://dailytoolkit.xyz/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 Habit Tracker | Daily Toolkit">
+<meta name="twitter:description" content="Build better routines with a free 2027 habit tracker. Track daily completion, review monthly progress and save habits locally in your browser.">
+<meta name="twitter:image" content="https://dailytoolkit.xyz/assets/preview.png">
+</head>
+<body><header class="top"><a class="brand" href="/">Daily <span>Toolkit</span></a><nav><a href="/">Home</a><a href="/tools">All Tools</a><a href="/articles">Guides</a></nav></header>
+<main><div class="eyebrow">Free online productivity tool</div><h1>2027 Habit Tracker</h1><p class="intro">Build better routines with a free 2027 habit tracker. Track daily completion, review monthly progress and save habits locally in your browser.</p><div class="motion-hero"><div class="motion-orbit"></div><div class="motion-flex"><div><div class="motion-kicker">Your year, your momentum</div><div class="motion-head">Small habits. Big 2027 energy.</div><p class="motion-copy">Build consistency one day at a time. Watch your monthly progress light up as you keep showing up.</p></div><svg class="motion-ring" viewBox="0 0 100 100" aria-label="Monthly completion progress"><circle class="track" cx="50" cy="50" r="45"/><circle class="value" cx="50" cy="50" r="45"/><text x="50" y="53">0%</text><text class="ring-label" x="50" y="65">MONTHLY</text></svg></div></div><section class="panel"><div class="row"><div class="field"><label for="habitName">New habit</label><input id="habitName" maxlength="60" placeholder="e.g. Read for 20 minutes"></div><button id="addHabit">Add habit</button></div><div class="row" style="margin-top:16px"><div class="field"><label for="habitMonth">Progress month</label><input id="habitMonth" type="month"></div><button class="secondary" id="clearHabits">Clear all habits</button></div><div class="stats"><div class="stat"><span class="muted">Habits</span><strong id="habitCount">0</strong></div><div class="stat"><span class="muted">Completions this month</span><strong id="doneCount">0</strong></div><div class="stat"><span class="muted">Monthly completion</span><strong id="doneRate">0%</strong></div></div><div class="progress"><span id="habitBar"></span></div><div class="list" id="habitList"></div><p class="muted" id="habitEmpty">Add your first habit to start building a consistent routine.</p></section><div class="note">Tip: Mark a habit complete each day. Your progress is saved automatically in this browser.</div>
+<section class="content"><h2>How to use this tool</h2><p>Enter your information in the fields above and use the available controls to update your plan. Your entries are stored locally in this browser where applicable, so you can return to your work on the same device and browser.</p><h2>Privacy and data storage</h2><p>This tool works in your browser. Saved information uses your browser's local storage and is not sent to Daily Toolkit servers. Clearing browser data or switching devices may remove or hide locally saved entries. Avoid using shared devices for private financial or personal information.</p><h2>Frequently asked questions</h2><h3>Is this tool free?</h3><p>Yes. You can use the tool without creating an account.</p><h3>Will my information sync across devices?</h3><p>No. Local browser storage stays on the device and browser where you entered it.</p></section>
+</main><footer class="footer">© 2026 Daily Toolkit · <a href="/about">About</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></footer><script>(()=>{const KEY='dt2027HabitsV1';let data=JSON.parse(localStorage.getItem(KEY)||'{"habits":[]}');const $=id=>document.getElementById(id);const today=()=>new Date().toLocaleDateString('en-CA');$('habitMonth').value='2027-01';function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}function render(){const month=$('habitMonth').value||new Date().toISOString().slice(0,7),days=new Date(+month.slice(0,4),+month.slice(5,7),0).getDate();let total=0,done=0;$('habitList').innerHTML='';data.habits.forEach((h,i)=>{const count=Object.keys(h.done).filter(d=>d.startsWith(month)&&h.done[d]).length;total+=days;done+=count;const el=document.createElement('div');el.className='item';const info=document.createElement('div');info.innerHTML='<strong></strong><small></small>';info.querySelector('strong').textContent=h.name;info.querySelector('small').textContent=count+' of '+days+' days completed this month';const actions=document.createElement('div');actions.className='item-actions';const mark=document.createElement('button');mark.className='secondary';mark.textContent=h.done[today()]?'Completed today ✓':'Mark today done';mark.onclick=()=>{if(h.done[today()])delete h.done[today()];else h.done[today()]=true;save()};const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>{if(confirm('Delete this habit and its history?')){data.habits.splice(i,1);save()}};actions.append(mark,del);el.append(info,actions);$('habitList').append(el)});$('habitCount').textContent=data.habits.length;$('doneCount').textContent=done;$('doneRate').textContent=total?Math.round(done/total*100)+'%':'0%';$('habitBar').style.width=(total?done/total*100:0)+'%';$('habitEmpty').hidden=!!data.habits.length} $('addHabit').onclick=()=>{const name=$('habitName').value.trim();if(!name)return alert('Enter a habit name first.');data.habits.push({name,done:{}});$('habitName').value='';save()};$('habitName').addEventListener('keydown',e=>{if(e.key==='Enter')$('addHabit').click()});$('habitMonth').onchange=render;$('clearHabits').onclick=()=>{if(confirm('Delete all habits and saved progress?')){data={habits:[]};save()}};render()})();</script>
+<script>
+(()=> {
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced)return;
+ document.querySelectorAll('.panel,.note,.content h2').forEach((el,i)=>{el.style.animationDelay=Math.min(i*55,250)+'ms'});
+ if(document.getElementById('habitList')){
+  const list=document.getElementById('habitList');
+  const sync=()=>list.querySelectorAll('.item-actions button:first-child').forEach(btn=>{
+   const done=btn.textContent.includes('Completed');
+   btn.style.background=done?'#e8f4e9':'';
+   btn.style.color=done?'#245b2c':'';
+   if(done&&!btn.dataset.celebrated){btn.dataset.celebrated='1';btn.animate([{transform:'scale(.92)'},{transform:'scale(1.07)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'})}
+   if(!done)delete btn.dataset.celebrated;
+  });
+  new MutationObserver(sync).observe(list,{childList:true,subtree:true,characterData:true});sync();
+ }
+ if(document.getElementById('entryList')){
+  new MutationObserver(()=>document.querySelectorAll('#entryList .item').forEach((el,i)=>{el.style.animationDelay=Math.min(i*35,210)+'ms'})).observe(document.getElementById('entryList'),{childList:true});
+ }
+ ['days','hours','minutes','seconds'].forEach(id=>{
+  const el=document.getElementById(id);if(!el)return;let old=el.textContent;
+  new MutationObserver(()=>{if(el.textContent!==old){old=el.textContent;el.animate([{transform:'translateY(-8px)',opacity:.35},{transform:'translateY(0)',opacity:1}],{duration:300,easing:'ease-out'})}}).observe(el,{childList:true,characterData:true,subtree:true});
+ });
+})();
+</script>
+
+<script>
+(()=>{const ring=document.querySelector('.motion-ring .value'),label=document.querySelector('.motion-ring text');const update=()=>{const n=Number((document.getElementById('doneRate')?.textContent||'0').replace('%',''))||0;if(ring)ring.style.strokeDashoffset=283-(283*Math.min(100,n)/100);if(label)label.textContent=n+'%'};update();new MutationObserver(update).observe(document.getElementById('doneRate'),{childList:true,characterData:true,subtree:true});})();
+</script></body></html>
