@@ -14,7 +14,7 @@
     ['Freelancer Hourly Rate Calculator','Calculate a sustainable freelance hourly rate from income goals, expenses, and working hours.','tools/freelancer-hourly-rate-calculator.html','fas fa-user-clock','Business'],
     ['Job Offer Comparison Calculator','Compare multiple job offers by salary, benefits, deductions, and total value.','tools/job-offer-comparison-calculator.html','fas fa-balance-scale','Career'],
     ['Website SEO Audit Tool','Check important on-page SEO factors and identify areas to improve your website.','tools/website-seo-audit-tool.html','fas fa-search','SEO'],
-    ['CSS Gradient Generator','Create custom CSS gradients and copy the ready-to-use CSS code.','tools/css-gradient-generator.html','fas fa-palette','Design']
+    ['CSS Gradient Generator','Create custom CSS gradients and copy the ready-to-use CSS code.','tools/gradient-generator','fas fa-palette','Design']
   ];
 
   function normalizeUrl(value){
