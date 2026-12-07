@@ -119,17 +119,8 @@ def add_meta_keywords(html, slug):
 
 
 def main():
-    tools = Path("tools")
-    changed = 0
-    for path in sorted(tools.glob("*.html")):
-        slug = path.stem
-        html = path.read_text(encoding="utf-8")
-        updated = add_meta_keywords(html, slug)
-        updated = inject(updated, slug)
-        if updated != html:
-            path.write_text(updated, encoding="utf-8")
-            changed += 1
-    print(f"Added keyword/content SEO sections to {changed} tool pages.")
+    print("Disabled: keyword-only boilerplate is not added to tool pages.")
+    print("Write and review original instructions, examples, limitations, and FAQs for each tool instead.")
 
 
 if __name__ == "__main__":
