@@ -114,25 +114,6 @@ document.getElementById('auditHtml').onclick=()=>{const s=document.getElementByI
 document.getElementById('auditUrl').onclick=async()=>{const u=document.getElementById('url').value.trim();if(!u){DailyToolkit.status('Enter a webpage URL first.','error');return;}try{const r=await fetch(u);if(!r.ok)throw new Error();analyze(await r.text(),u);}catch(e){DailyToolkit.status('Direct access was blocked. Paste the page HTML and use Analyze HTML.','error');}};
 </script>
 
-<section class="seo-content-section" aria-labelledby="seo-content-title">
-  <div class="seo-content-inner">
-    <h2 id="seo-content-title">Website SEO Audit Tool Online</h2>
-    <p>Use this free <strong>website SEO checker</strong> from Daily Toolkit to complete your task quickly in your browser. This seo and webmaster utility is designed to be simple, fast and easy to use on desktop and mobile devices.</p>
-    <h3>How to Use This Tool</h3>
-    <ol>
-      <li>Enter or upload the information required by the tool.</li>
-      <li>Choose the available options that match your task.</li>
-      <li>Run the tool and review the result before downloading or copying it.</li>
-    </ol>
-    <h3>Popular Related Searches</h3>
-    <ul><li>SEO checker online</li><li>on page SEO analyzer</li><li>website SEO analyzer</li><li>meta tag checker</li></ul>
-    <h3>Frequently Asked Questions</h3>
-    <h4>Is this website SEO checker free?</h4>
-    <p>Yes. Daily Toolkit provides this online utility for free, with no software installation required.</p>
-    <h4>Can I use it on a phone?</h4>
-    <p>Yes. The tool is designed to work in a modern mobile or desktop browser.</p>
-  </div>
-</section>
-  <script src="/assets/multilingual.js" defer></script>
+<script src="/assets/multilingual.js" defer></script>
 </body>
 </html>
