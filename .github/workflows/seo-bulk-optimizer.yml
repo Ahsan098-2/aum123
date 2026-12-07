@@ -2,6 +2,7 @@ name: Bulk SEO Optimizer
 
 on:
   push:
+    branches: [main]
     paths:
       - 'scripts/seo_bulk_optimizer.py'
       - 'scripts/seo_keyword_content_upgrade.py'
