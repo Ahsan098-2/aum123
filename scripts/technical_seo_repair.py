@@ -1,5 +1,4 @@
 from pathlib import Path
-from datetime import date
 import re
 
 ORIGIN = "https://dailytoolkit.xyz"
@@ -53,7 +52,6 @@ if sitemap.exists():
     original = text
     text = re.sub(r"https://www\.dailytoolkit\.xyz", ORIGIN, text, flags=re.I)
     text = re.sub(r"(https://dailytoolkit\.xyz/[^<\s]+?)\.html(?=</loc>)", r"\1", text, flags=re.I)
-    text = re.sub(r"<lastmod>[^<]+</lastmod>", f"<lastmod>{date.today().isoformat()}</lastmod>", text)
     if text != original:
         sitemap.write_text(text, encoding="utf-8")
         changed.append("sitemap.xml")
