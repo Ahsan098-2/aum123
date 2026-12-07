@@ -2,6 +2,7 @@ name: SEO Crawl Cleanup
 
 on:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/seo-crawl-cleanup.yml'
       - 'tools/*.html'
@@ -139,7 +140,7 @@ jobs:
           for u in unique:
               priority = '1.0' if u == BASE + '/' else ('0.9' if '/tools' in u else '0.7')
               freq = 'weekly' if u == BASE + '/' or '/tools' in u or u.endswith('/blog') or u.endswith('/articles') else 'monthly'
-              lines.append(f'  <url><loc>{escape(u)}</loc><lastmod>2026-09-01</lastmod><changefreq>{freq}</changefreq><priority>{priority}</priority></url>')
+              lines.append(f'  <url><loc>{escape(u)}</loc><changefreq>{freq}</changefreq><priority>{priority}</priority></url>')
           lines.append('</urlset>')
           Path('sitemap.xml').write_text('\n'.join(lines) + '\n', encoding='utf-8')
           PY
