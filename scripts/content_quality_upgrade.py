@@ -201,13 +201,5 @@ def update_blog(article_links):
 
 
 if __name__ == '__main__':
-    articles = build_articles()
-    tools_changed = ensure_tool_pages()
-    legal_changed = ensure_legal_navigation()
-    not_found = ensure_404()
-    blog_changed = update_blog(articles)
-    print(f'Tool pages upgraded: {tools_changed}')
-    print(f'Legal navigation added: {legal_changed}')
-    print(f'Articles created: {len(articles)}')
-    print(f'Blog updated: {blog_changed}')
-    print(f'404 page created: {not_found}')
+    print('Disabled: generic content generation is not run automatically.')
+    print('Create page-specific content only after reviewing the actual tool behavior.')

@@ -746,6 +746,8 @@
       .cat-grid { grid-template-columns: 1fr; }
       .tools-grid-wrap { grid-template-columns: repeat(2, 1fr); }
     }
+  .newsletter-update-link{display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.35rem;background:var(--black);color:var(--white);font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:2px;transition:var(--transition)}
+    .newsletter-update-link:hover{background:var(--gold-text)}
   </style>
   <script src="/assets/js/canonical.js"></script>
   
@@ -815,6 +817,13 @@
 <symbol id="i-user-edit" viewBox="0 0 640 512"><path d="M256.1 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240zm-29.7 56c-98.5 0-178.3 79.8-178.3 178.3 0 16.4 13.3 29.7 29.7 29.7l196.5 0 10.9-54.5c4.3-21.7 15-41.6 30.6-57.2l67.3-67.3c-28-18.3-61.4-28.9-97.4-28.9l-59.4 0zM332.3 466.9l-11.9 59.6c-.2 .9-.3 1.9-.3 2.9 0 8 6.5 14.6 14.6 14.6 1 0 1.9-.1 2.9-.3l59.6-11.9c12.4-2.5 23.8-8.6 32.7-17.5l118.9-118.9-80-80-118.9 118.9c-8.9 8.9-15 20.3-17.5 32.7zm267.8-123c22.1-22.1 22.1-57.9 0-80s-57.9-22.1-80 0l-28.8 28.8 80 80 28.8-28.8z"/></symbol>
 <symbol id="i-weight" viewBox="0 0 448 512"><path d="M116.6 192c-3-10.1-4.6-20.9-4.6-32 0-61.9 50.1-112 112-112S336 98.1 336 160c0 11.1-1.6 21.9-4.6 32l-71 0 24.6-44.3c6.4-11.6 2.3-26.2-9.3-32.6s-26.2-2.3-32.6 9.3l-37.6 67.7-88.8 0zM128 32L64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64l-64 0C293.3 11.9 260 0 224 0s-69.3 11.9-96 32z"/></symbol>
 <symbol id="i-x-twitter" viewBox="0 0 448 512"><path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></symbol>
+
+<symbol id="i-calendar-alt" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 9h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 13h2M11 13h2M15 13h2M7 17h2M11 17h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 9h18m4 5-4 4-2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 9h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 13h.01M12 13h.01M17 13h.01M7 17h.01M12 17h.01M17 17h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="i-file-alt" viewBox="0 0 24 24"><path d="M6 2.75h8l4 4V21a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3.75a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M8 12h8M8 16h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 6.5h15a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17 14h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="i-hourglass-half" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 2 6 5 9-3 3-5 4-5 9m10-18c0 5-2 6-5 9 3 3 5 4 5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
 
 <!-- ── NAVBAR ── -->
@@ -957,20 +966,7 @@
       </div>
     </div>
   </section>
-  <!-- ── AD BANNER (Adsterra) ── -->
-  <div class="ad-banner-container" style="display:flex;justify-content:center;align-items:center;margin:24px auto;max-width:728px;overflow-x:auto;">
-    <script type="text/javascript">
-      atOptions = {
-        'key' : 'be20f5359d0c789bb4b8d8a84edd7803',
-        'format' : 'iframe',
-        'height' : 90,
-        'width' : 728,
-        'params' : {}
-      };
-    </script>
-    <script type="text/javascript" src="https://www.highperformanceformat.com/be20f5359d0c789bb4b8d8a84edd7803/invoke.js"></script>
-  </div>
-  <!-- ── TOOLS ── -->
+<!-- ── TOOLS ── -->
   <section class="sec sec-tools" id="tools">
     <div class="sec-inner">
       <div class="sec-header reveal">
@@ -1083,11 +1079,8 @@
     <div class="newsletter-inner reveal">
       <span class="sec-eyebrow" style="justify-content:center;">Stay Updated</span>
       <h2>Get notified when new tools drop</h2>
-      <p>No spam. Just a quick note when we add something useful.</p>
-      <div class="newsletter-form">
-        <input type="email" placeholder="Enter your email address" id="newsletterEmail" aria-label="Email for newsletter">
-        <button onclick="subscribeNewsletter()">Subscribe</button>
-      </div>
+      <p>Newsletter sign-ups are currently handled manually. Email us if you would like to hear about new tools and useful updates.</p>
+      <a class="newsletter-update-link" href="mailto:maharahsanullah883@gmail.com?subject=Daily%20Toolkit%20updates">Request updates by email</a>
     </div>
   </section>
 
@@ -1107,7 +1100,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a href="/" class="nav-logo" aria-label="Daily Toolkit Home"><svg class="icon" aria-hidden="true"><use href="#i-tools"></use></svg> Daily<span>Toolkit</span></a>
-        <p class="footer-desc">Free online tools for everyday digital tasks. No signup, no ads disruption, just useful utilities that work.</p>
+        <p class="footer-desc">Free browser-based tools for practical digital tasks, with clear instructions and no account required for core features.</p>
         <div class="social-links" style="margin-top:1.3rem;">
           <a href="https://www.facebook.com/Ahsanullah7116/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook-f"></use></svg></a>
           <a href="https://x.com/Ahsan_OnTop01" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><svg class="icon" aria-hidden="true"><use href="#i-x-twitter"></use></svg></a>
@@ -1323,18 +1316,7 @@ function toggleFaq(el) {
   el.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 }
 
-// Newsletter
-function subscribeNewsletter() {
-  const input = document.getElementById('newsletterEmail');
-  if (input && input.value && input.value.includes('@')) {
-    input.value = '';
-    input.placeholder = '✓ Thank you! You\'re subscribed.';
-    setTimeout(() => input.placeholder = 'Enter your email address', 3000);
-  } else if (input) {
-    input.style.borderColor = '#e05c5c';
-    setTimeout(() => input.style.borderColor = '', 1500);
-  }
-}
+// Newsletter requests are handled manually through the email link in the page content.
 
 // Pick up ?q= from links like blog.html search (index?q=xyz#tools)
 (function(){

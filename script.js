@@ -186,6 +186,9 @@
 
   function injectMonetizationAds(){
     try{
+      // Pause the legacy third-party ad network during the AdSense quality review.
+      // Re-enable deliberately by setting data-third-party-ads="enabled" on the html element.
+      if(document.documentElement.getAttribute('data-third-party-ads') !== 'enabled') return;
       var path = (window.location.pathname || '/').replace(/\.html$/i, '').replace(/\/$/, '') || '/';
       var configs = {
         '/': {key:'home-728', src:'https://www.highrevenueformat.com/be20f5359d0c789bb4b8d8a84edd7803/invoke.js', width:728, height:90, type:'atoptions', atKey:'be20f5359d0c789bb4b8d8a84edd7803'},
