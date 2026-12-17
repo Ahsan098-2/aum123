@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zakat Calculator Pakistan (PKR, Live Nisab) | Daily Toolkit</title>
+<meta name="description" content="Free Zakat calculator for Pakistan. Calculate 2.5% Zakat on gold, silver, cash, savings and business stock in PKR, with nisab based on current metal rates.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://dailytoolkit.xyz/tools/zakat-calculator">
+<link rel="icon" type="image/png" href="/assets/logo.png">
+<meta property="og:title" content="Zakat Calculator Pakistan (PKR, Live Nisab)">
+<meta property="og:description" content="Calculate Zakat on gold, silver, cash and business stock in PKR.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dailytoolkit.xyz/tools/zakat-calculator">
+<meta property="og:image" content="https://dailytoolkit.xyz/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Zakat Calculator Pakistan","url":"https://dailytoolkit.xyz/tools/zakat-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dailytoolkit.xyz/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://dailytoolkit.xyz/tools"},{"@type":"ListItem","position":3,"name":"Zakat Calculator","item":"https://dailytoolkit.xyz/tools/zakat-calculator"}]}]}
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['PK','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-3K7RBN1QSL');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3K7RBN1QSL"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6737111642010842" crossorigin="anonymous"></script>
+<script src="/assets/js/consent.js" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f7f5ef;color:#171717;line-height:1.6}
+nav.top{background:#0a0a0a;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+nav.top a{color:#fff;text-decoration:none}nav.top span{color:#C9A84C}
+main{max-width:720px;margin:auto;padding:24px 16px 48px}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.25}h1 em{color:#8a6d1d}
+.card{background:#fff;border:1px solid #e6dcc0;border-radius:16px;padding:18px;margin:18px 0}
+label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #d8d0bd;border-radius:10px;font-size:16px;background:#fff}
+.hint{font-size:.78rem;color:#666;margin-top:4px}
+.result{background:#0a0a0a;color:#fff;border:2px solid #C9A84C;border-radius:16px;padding:20px;text-align:center}
+.result b{display:block;font-size:2rem;color:#E5C158;overflow-wrap:anywhere}
+.rows{font-size:.88rem;text-align:left;margin-top:12px}.rows div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #333}
+.note{background:#fff8e1;border-radius:12px;padding:12px;font-size:.85rem}
+footer{text-align:center;font-size:.8rem;color:#666;padding:20px}footer a{color:#666;margin:0 6px}
+</style>
+</head>
+<body>
+<nav class="top"><a href="/">Daily <span>Toolkit</span></a><a href="/tools">All Tools</a></nav>
+<main>
+<h1>Zakat Calculator <em>Pakistan</em></h1>
+<p>Apna sona, chandi, cash aur business stock likho. Zakat PKR me foran calculate ho jayegi. Your numbers stay in your browser.</p>
+
+<div class="card">
+<h2 style="margin-top:0">1. Rates &amp; nisab</h2>
+<div class="hint" id="rateStatus" role="status">Rates load ho rahe hain…</div>
+<label for="goldRate">24K gold rate (Rs per tola)</label><input id="goldRate" type="number" min="0" inputmode="decimal">
+<label for="silverRate">Silver rate (Rs per tola)</label><input id="silverRate" type="number" min="0" inputmode="decimal">
+<div class="hint">International rate se auto bharta hai. Apne sarafa bazaar ka rate pata ho to wo likh do.</div>
+<label for="basis">Nisab basis</label>
+<select id="basis"><option value="silver">Silver: 52.5 tola</option><option value="gold">Gold: 7.5 tola</option></select>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">2. Your assets</h2>
+<label for="goldTola">Gold (tola)</label><input id="goldTola" type="number" min="0" inputmode="decimal" placeholder="0">
+<label for="karat">Gold purity</label>
+<select id="karat"><option value="24">24K</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option></select>
+<label for="silverTola">Silver (tola)</label><input id="silverTola" type="number" min="0" inputmode="decimal" placeholder="0">
+<label for="cash">Cash + bank savings (Rs)</label><input id="cash" type="number" min="0" inputmode="decimal" placeholder="0">
+<label for="invest">Zakatable investments (Rs)</label><input id="invest" type="number" min="0" inputmode="decimal" placeholder="0">
+<label for="stock">Business stock for sale (Rs)</label><input id="stock" type="number" min="0" inputmode="decimal" placeholder="0">
+<label for="owed">Money others owe you, expected back (Rs)</label><input id="owed" type="number" min="0" inputmode="decimal" placeholder="0">
+<label for="debts">Minus: debts due now (Rs)</label><input id="debts" type="number" min="0" inputmode="decimal" placeholder="0">
+</div>
+
+<div class="result" aria-live="polite">
+Your Zakat
+<b id="zakat">Rs 0</b>
+<span id="verdict"></span>
+<div class="rows">
+<div><span>Total assets</span><span id="assets">Rs 0</span></div>
+<div><span>Net zakatable wealth</span><span id="net">Rs 0</span></div>
+<div><span>Nisab</span><span id="nisab">--</span></div>
+</div>
+</div>
+
+<h2>How Zakat is calculated</h2>
+<p>Zakat is generally 2.5% of your net zakatable wealth, payable when that wealth is at or above the nisab and a full lunar year (hawl) has passed. Nisab is commonly taken as 7.5 tola (87.48 g) of gold or 52.5 tola (612.36 g) of silver.</p>
+<h2>Gold nisab or silver nisab?</h2>
+<p>The silver nisab is much lower, so more people become liable. Many scholars in Pakistan use it when someone owns a mix of gold, silver and cash, while someone who owns only gold is usually measured against the gold nisab. Choose the basis your scholar advises.</p>
+<h2>What is usually not counted</h2>
+<p>The house you live in, the car you use, clothes, household furniture and tools you work with are generally not zakatable. Views differ on jewellery in personal use, shares, pension funds and long-term loans.</p>
+<p class="note">This calculator gives an estimate. It is not a fatwa. Rulings differ between schools of thought, so confirm your final amount with a qualified scholar.</p>
+<p>Related: <a href="/tools/gold-price-checker">Gold price checker</a> · <a href="/tools/loan-calculator">Loan calculator</a></p>
+</main>
+<footer><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var num=function(id){var v=parseFloat($(id).value);return v>0?v:0};
+  var rs=function(v){return 'Rs '+Math.round(v).toLocaleString('en-US')};
+  function calc(){
+    var g=num('goldRate'),s=num('silverRate');
+    var assets=num('goldTola')*g*($('karat').value/24)+num('silverTola')*s+num('cash')+num('invest')+num('stock')+num('owed');
+    var net=Math.max(0,assets-num('debts'));
+    var gold=$('basis').value==='gold',rate=gold?g:s,nisab=rate*(gold?7.5:52.5);
+    $('assets').textContent=rs(assets);$('net').textContent=rs(net);
+    $('nisab').textContent=rate?rs(nisab):'--';
+    var missing=!rate||(num('goldTola')&&!g)||(num('silverTola')&&!s);
+    if(missing){$('zakat').textContent='--';$('verdict').textContent='Upar gold/silver rate likho.';return}
+    var due=net>0&&net>=nisab;
+    $('zakat').textContent=rs(due?net*0.025:0);
+    $('verdict').textContent=net===0?'':due?'Nisab se upar: Zakat applies (after one lunar year).':'Nisab se kam: Zakat is not due on this basis.';
+  }
+  document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc)});
+  function get(u){var c=new AbortController();setTimeout(function(){c.abort()},8000);
+    return fetch(u,{signal:c.signal}).then(function(r){if(!r.ok)throw Error(r.status);return r.json()})}
+  var backup='https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json';
+  Promise.all([get('https://api.gold-api.com/price/XAU'),get('https://api.gold-api.com/price/XAG'),get('https://open.er-api.com/v6/latest/USD')])
+  .then(function(r){if(!(r[0].price>0&&r[1].price>0&&r[2].rates.PKR>0))throw Error();return{g:r[0].price,s:r[1].price,p:r[2].rates.PKR,t:'Live international rate'}})
+  .catch(function(){return get(backup).then(function(d){return{g:1/d.usd.xau,s:1/d.usd.xag,p:d.usd.pkr,t:'Daily international rate ('+d.date+')'}})})
+  .then(function(x){var k=x.p*11.6638038/31.1034768;
+    if(!$('goldRate').value)$('goldRate').value=Math.round(x.g*k);
+    if(!$('silverRate').value)$('silverRate').value=Math.round(x.s*k);
+    $('rateStatus').textContent=x.t;calc()})
+  .catch(function(){$('rateStatus').textContent='Rate load nahi hua. Neeche khud likh do.';calc()});
+  calc();
+})();
+</script>
+</body>
+</html>

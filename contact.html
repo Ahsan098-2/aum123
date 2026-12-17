@@ -6,7 +6,7 @@
   <title>Contact Daily Toolkit | Free Online Tools</title>
 
   <!-- Content Security Policy -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://*.google.com https://*.doubleclick.net https://cdn.jsdelivr.net https://unpkg.com https://*.vercel-scripts.com; connect-src 'self' https://pagead2.googlesyndication.com https://www.google-analytics.com https://www.googletagmanager.com https://vitals.vercel-insights.com https://*.vercel-insights.com; img-src 'self' data: https://*.googlesyndication.com https://*.doubleclick.net https://www.google-analytics.com https://*.google.com https://ahsan098-2.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; frame-src 'self' https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://*.google.com https://*.doubleclick.net https://cdn.jsdelivr.net https://unpkg.com https://*.vercel-scripts.com; connect-src 'self' https://api.web3forms.com https://pagead2.googlesyndication.com https://www.google-analytics.com https://www.googletagmanager.com https://vitals.vercel-insights.com https://*.vercel-insights.com; img-src 'self' data: https://*.googlesyndication.com https://*.doubleclick.net https://www.google-analytics.com https://*.google.com https://ahsan098-2.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; frame-src 'self' https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6737111642010842" crossorigin="anonymous"></script>
@@ -476,7 +476,7 @@
     <li><a href="terms" class="nav-link">Terms</a></li>
     <li><a href="blog" class="nav-link">Blog</a></li>
   </ul>
-  <form class="nav-search" onsubmit="event.preventDefault(); window.location='index#tools'">
+  <form class="nav-search" onsubmit="event.preventDefault(); window.location='/tools?q=' + encodeURIComponent(this.querySelector('input').value.trim())">
     <input type="text" placeholder="Search tools..." aria-label="Search tools">
     <button type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
   </form>
@@ -772,6 +772,20 @@
       'Message:',
       message
     ].join('\n');
+    if (WEB3FORMS_KEY) {
+      const note = document.getElementById('formNotice');
+      const say = t => { if (note) { note.textContent = t; note.style.display = 'block'; } };
+      say('Sending your message...');
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: '[Daily Toolkit] ' + subject, email: email, message: body })
+      }).then(r => r.json()).then(d => {
+        if (!d.success) throw new Error('failed');
+        resetForm(); say('Thank you! Your message has been sent.');
+      }).catch(() => say('Message could not be sent. Please email maharahsanullah883@gmail.com directly.'));
+      return;
+    }
     const mailto = 'mailto:maharahsanullah883@gmail.com'
       + '?subject=' + encodeURIComponent('[Daily Toolkit] ' + subject)
       + '&body=' + encodeURIComponent(body);
@@ -782,6 +796,9 @@
     }
     window.location.href = mailto;
   }
+
+  // Paste the Web3Forms access key here to receive messages without the visitor's email app.
+  var WEB3FORMS_KEY = '';
 
   function resetForm() {
     document.getElementById('contactForm').reset();
