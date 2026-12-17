@@ -20,7 +20,7 @@
     'ad_user_data': 'denied',
     'ad_personalization': 'denied',
     'analytics_storage': 'denied',
-   'regions':['PK','EU']
+   region:['PK','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
   });
   // Set default consent for all other regions according to your requirements
   gtag('consent', 'default', {
@@ -331,6 +331,7 @@
 <meta name="twitter:title" content="Fuel Price Checker | Daily Toolkit">
 <meta name="twitter:description" content="Check current fuel price information with a simple online fuel price checker. Compare petrol and diesel prices and plan your travel or vehicle costs.">
 <meta name="twitter:image" content="https://dailytoolkit.xyz/assets/preview.png">
+<script src="/assets/js/consent.js" defer></script>
 </head>
 <body>
 
@@ -362,7 +363,7 @@
       <div class="hero-eyebrow"><span class="status-dot"></span> OGRA Notified Rates</div>
       <h1>Pakistan Fuel Price <em>Calculator</em> & Price Checker</h1>
       <p class="hero-desc">Today's official petrol, diesel, kerosene &amp; LPG rates — plus a free calculator to work out your trip and monthly fuel budget in seconds.</p>
-      <p class="effective-date">Effective from <b id="effectiveDate">July 11, 2026</b> · Source: OGRA / Petroleum Division notification</p>
+      <p class="effective-date">Effective from <b id="effectiveDate">December 17, 2026</b> · Source: OGRA / Petroleum Division notification</p>
     </div>
   </section>
 
@@ -600,17 +601,18 @@
 <script>
 /* ================= FUEL DATA — update after every OGRA revision ================= */
 const fuelData = {
-  effectiveDate: "2026-07-11",
+  effectiveDate: "2026-12-17",
   nextRevisionDate: "2026-07-16",
   prices: [
-    { key:"petrol",   name:"Petrol (Regular)", icon:"⛽", price:310.71, prevPrice:314.71 },
-    { key:"diesel",   name:"High-Speed Diesel", icon:"🚛", price:323.30, prevPrice:325.27 },
+    { key:"petrol",   name:"Petrol (Regular)", icon:"⛽", price:306, prevPrice:311 },
+    { key:"diesel",   name:"High-Speed Diesel", icon:"🚛", price:315, prevPrice:319 },
     { key:"hioctane", name:"Hi-Octane (avg)",   icon:"🏎️", price:420.00, prevPrice:420.00 },
     { key:"kerosene", name:"Kerosene Oil",      icon:"🪔", price:234.06, prevPrice:236.06 },
     { key:"ldo",      name:"Light Diesel Oil",  icon:"🛢️", price:199.98, prevPrice:201.95 },
     { key:"cng",      name:"CNG (Region I, avg)", icon:"🔵", price:195.00, prevPrice:195.00 }
   ],
   history: [
+    { date:"17 Dec 2026", petrol:306, petrolChange:-5, diesel:315, dieselChange:-4 },
     { date:"11 Jul 2026", petrol:310.71, petrolChange:-4.00, diesel:323.30, dieselChange:-1.97 },
     { date:"01 Jul 2026", petrol:314.71, petrolChange:-6.50, diesel:325.27, dieselChange:-5.10 },
     { date:"16 Jun 2026", petrol:321.21, petrolChange:2.30, diesel:330.37, dieselChange:3.10 },
