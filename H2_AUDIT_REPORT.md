@@ -2,7 +2,7 @@
 
 Multiple H2 headings are valid HTML and are not automatically changed. Only duplicate H2 text, missing/extra H1, and invalid heading-level jumps are flagged.
 
-Pages with multiple H2 headings: 64
+Pages with multiple H2 headings: 65
 Pages with duplicate H2 text: 0
 Pages with heading-structure issues: 1
 
@@ -45,7 +45,7 @@ Pages with heading-structure issues: 1
 | `tools/ecommerce-profit-calculator.html` | 1 | 10 | None | None |
 | `tools/freelancer-hourly-rate-calculator.html` | 1 | 9 | None | None |
 | `tools/fuel-price-checker.html` | 1 | 6 | None | None |
-| `tools/gold-price-checker.html` | 1 | 7 | None | None |
+| `tools/gold-price-checker.html` | 1 | 8 | None | None |
 | `tools/gradient-generator.html` | 1 | 2 | None | None |
 | `tools/hashtag-generator.html` | 1 | 7 | None | None |
 | `tools/image-compressor.html` | 1 | 5 | None | None |
@@ -72,4 +72,5 @@ Pages with heading-structure issues: 1
 | `tools/website-seo-audit-tool.html` | 1 | 10 | None | None |
 | `tools/website-seo-audit.html` | 1 | 5 | None | None |
 | `tools/word-counter.html` | 1 | 5 | None | None |
+| `tools/zakat-calculator.html` | 1 | 5 | None | None |
 | `tools.html` | 1 | 3 | None | None |
