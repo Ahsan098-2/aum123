@@ -362,6 +362,7 @@
       <div class="breadcrumb"><a href="/">Home</a> / <a href="/#tools">Tools</a> / Fuel Price Checker</div>
       <div class="hero-eyebrow"><span class="status-dot"></span> OGRA Notified Rates</div>
       <h1>Pakistan Fuel Price <em>Calculator</em> & Price Checker</h1>
+      <div id="topPrices" style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;max-width:520px;margin:1.25rem auto"></div>
       <p class="hero-desc">Today's official petrol, diesel, kerosene &amp; LPG rates — plus a free calculator to work out your trip and monthly fuel budget in seconds.</p>
       <p class="effective-date">Effective from <b id="effectiveDate">December 17, 2026</b> · Source: OGRA / Petroleum Division notification</p>
     </div>
@@ -602,13 +603,13 @@
 /* ================= FUEL DATA — update after every OGRA revision ================= */
 const fuelData = {
   effectiveDate: "2026-12-17",
-  nextRevisionDate: "2026-07-16",
+  nextRevisionDate: "", // set only when a date is officially announced
   prices: [
     { key:"petrol",   name:"Petrol (Regular)", icon:"⛽", price:306, prevPrice:311 },
     { key:"diesel",   name:"High-Speed Diesel", icon:"🚛", price:315, prevPrice:319 },
     { key:"hioctane", name:"Hi-Octane (avg)",   icon:"🏎️", price:420.00, prevPrice:420.00 },
-    { key:"kerosene", name:"Kerosene Oil",      icon:"🪔", price:234.06, prevPrice:236.06 },
-    { key:"ldo",      name:"Light Diesel Oil",  icon:"🛢️", price:199.98, prevPrice:201.95 },
+    { key:"kerosene", name:"Kerosene Oil",      icon:"🪔", price:241.41, prevPrice:260.00 },
+    { key:"ldo",      name:"Light Diesel Oil",  icon:"🛢️", price:193.61, prevPrice:209.25 },
     { key:"cng",      name:"CNG (Region I, avg)", icon:"🔵", price:195.00, prevPrice:195.00 }
   ],
   history: [
@@ -635,7 +636,20 @@ function renderPriceCards(){
   document.getElementById('effectiveDate').textContent = new Date(fuelData.effectiveDate).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 }
 
+function renderTopPrices(){
+  const when = new Date(fuelData.effectiveDate).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  document.getElementById('topPrices').innerHTML = [['petrol','Petrol'],['diesel','Diesel']].map(([k,n])=>{
+    const f = fuelData.prices.find(x=>x.key===k), d = +(f.price-f.prevPrice).toFixed(2);
+    return `<div style="background:#fff;color:#0a0a0a;border:2px solid #C9A84C;border-radius:14px;padding:.9rem .6rem;text-align:center;min-width:0">
+      <div style="font-size:.8rem;font-weight:600">${f.icon} ${n}</div>
+      <div style="font-size:1.75rem;font-weight:700;line-height:1.2">Rs ${f.price.toFixed(2)}</div>
+      <div style="font-size:.75rem;color:${d>0?'#b42318':'#067647'}">${d?(d>0?'▲':'▼')+' Rs '+Math.abs(d).toFixed(2):'No change'}</div>
+      <div style="font-size:.68rem;color:#666">per litre · from ${when}</div></div>`;
+  }).join('');
+}
+
 function startCountdown(){
+  if(!fuelData.nextRevisionDate){ document.querySelector('.countdown-box').style.display='none'; return; }
   const target = new Date(fuelData.nextRevisionDate + "T00:00:00+05:00").getTime();
   document.getElementById('nextRevisionDate').textContent = new Date(fuelData.nextRevisionDate).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   function tick(){
@@ -779,6 +793,7 @@ const revealObserver = new IntersectionObserver((entries)=>{
 },{ threshold:0.15 });
 document.querySelectorAll('.price-card, .calc-card').forEach(el=>revealObserver.observe(el));
 
+renderTopPrices();
 renderPriceCards();
 startCountdown();
 renderComparison();

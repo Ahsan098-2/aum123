@@ -339,7 +339,7 @@
         <div class="ticker-controls">
           <select class="ctrl-select" id="currencySelect" onchange="onCurrencyChange()">
             <option value="USD">USD – US Dollar</option>
-            <option value="PKR">PKR – Pakistani Rupee</option>
+            <option value="PKR" selected>PKR – Pakistani Rupee</option>
             <option value="INR">INR – Indian Rupee</option>
             <option value="AED">AED – UAE Dirham</option>
             <option value="SAR">SAR – Saudi Riyal</option>
@@ -350,12 +350,17 @@
           </select>
           <select class="ctrl-select" id="weightSelect" onchange="renderAll()">
             <option value="gram">Per Gram</option>
-            <option value="tola">Per Tola</option>
+            <option value="tola" selected>Per Tola</option>
             <option value="ounce">Per Troy Ounce</option>
             <option value="kg">Per Kilogram</option>
           </select>
           <button class="btn-refresh" id="refreshBtn" onclick="manualRefresh()"><i class="fas fa-rotate" aria-hidden="true"></i> Refresh</button>
         </div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom:1.2rem">
+        <div class="chart-head"><h2><i class="fas fa-globe" aria-hidden="true"></i> Price in all currencies</h2><span class="note" id="allCurNote"></span></div>
+        <div id="allCurrencies" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem"></div>
       </div>
 
       <div class="chart-card reveal">
@@ -622,7 +627,7 @@ const METAL_NAMES = { XAU: 'Gold', XAG: 'Silver', XPT: 'Platinum', XPD: 'Palladi
 const CURRENCY_SYMBOLS = { USD:'$', PKR:'Rs', INR:'₹', AED:'AED', SAR:'SAR', GBP:'£', EUR:'€', CAD:'CA$', AUD:'A$' };
 
 let currentMetal = 'XAU';
-let currentCurrency = 'USD';
+let currentCurrency = 'PKR';
 let spotUsdPerOz = null;   // latest fetched spot price in USD per troy oz
 let previousSpot = null;   // for change indicator
 let fxRates = null;        // { PKR: 280, INR: 84, ... } relative to USD
@@ -630,18 +635,41 @@ let sessionPoints = [];    // [{t, price}] for live chart
 let pollTimer = null;
 
 /* ═══════════ FETCHING ═══════════ */
+const BACKUP_API = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json';
+
+async function getJson(url){
+  const c = new AbortController(), t = setTimeout(()=> c.abort(), 8000);
+  try{
+    const res = await fetch(url, { signal: c.signal });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  }finally{ clearTimeout(t); }
+}
+
 async function fetchSpotPrice(symbol){
-  const res = await fetch(`${GOLD_API_BASE}/price/${symbol}`);
-  if(!res.ok) throw new Error('Price fetch failed');
-  return res.json(); // { price, currency: 'USD', symbol, updatedAt, ... }
+  try{
+    const data = await getJson(`${GOLD_API_BASE}/price/${symbol}`);
+    if(!(data.price > 0)) throw new Error('Bad price');
+    return { price: data.price, date: null };
+  }catch(e){
+    const data = await getJson(BACKUP_API);
+    const perUsd = data.usd[symbol.toLowerCase()];
+    if(!(perUsd > 0)) throw e;
+    return { price: 1 / perUsd, date: data.date };
+  }
 }
 
 async function fetchFxRates(){
   if(fxRates) return fxRates; // cache for session (rates update daily anyway)
-  const res = await fetch(FX_API);
-  if(!res.ok) throw new Error('FX fetch failed');
-  const data = await res.json();
-  fxRates = data.rates;
+  try{
+    const data = await getJson(FX_API);
+    if(!data.rates || !data.rates.PKR) throw new Error('Bad FX');
+    fxRates = data.rates;
+  }catch(e){
+    const data = await getJson(BACKUP_API);
+    fxRates = {};
+    for(const k in data.usd) fxRates[k.toUpperCase()] = data.usd[k];
+  }
   return fxRates;
 }
 
@@ -652,14 +680,16 @@ async function loadData(isManual){
   statusEl.textContent = 'Updating…';
 
   try{
-    const [priceData] = await Promise.all([ fetchSpotPrice(currentMetal), fetchFxRates() ]);
+    const asked = currentMetal;
+    const [priceData] = await Promise.all([ fetchSpotPrice(asked), fetchFxRates() ]);
+    if(asked !== currentMetal) return;
     previousSpot = spotUsdPerOz;
     spotUsdPerOz = priceData.price;
 
     sessionPoints.push({ t: Date.now(), price: spotUsdPerOz });
     if(sessionPoints.length > 40) sessionPoints.shift();
 
-    statusEl.textContent = 'Live';
+    statusEl.textContent = priceData.date ? 'Daily rate (' + priceData.date + ') · live feed busy' : 'Live';
     document.getElementById('tickerMeta').textContent = 'Last updated: ' + new Date().toLocaleTimeString();
     renderAll();
     drawSparkline();
@@ -713,7 +743,7 @@ function priceInCurrencyPerGram(purityFactor){
 function formatMoney(value){
   if(value === null || isNaN(value)) return '--';
   const sym = CURRENCY_SYMBOLS[currentCurrency] || currentCurrency;
-  return `${sym} ${value.toLocaleString(undefined, { maximumFractionDigits: value >= 1000 ? 0 : 2, minimumFractionDigits: 2 })}`;
+  return `${sym} ${value.toLocaleString(undefined, { maximumFractionDigits: value >= 1000 ? 0 : 2, minimumFractionDigits: value >= 1000 ? 0 : 2 })}`;
 }
 
 /* ═══════════ RENDER ═══════════ */
@@ -749,6 +779,14 @@ function renderAll(){
     changeEl.className = 'ticker-change flat';
     changeEl.innerHTML = `<i class="fas fa-minus" aria-hidden="true"></i> Baseline set — tracking from now`;
   }
+
+  const usdPerUnit = spotUsdPerOz / GRAMS.ounce * GRAMS[weightUnit];
+  document.getElementById('allCurNote').textContent = `${METAL_NAMES[currentMetal]} · per ${unitLabel}`;
+  document.getElementById('allCurrencies').innerHTML = Object.keys(CURRENCY_SYMBOLS).map(c => {
+    const r = c === 'USD' ? 1 : (fxRates && fxRates[c]);
+    const v = r ? (usdPerUnit * r).toLocaleString('en-US', {maximumFractionDigits: 0}) : '--';
+    return `<div style="border:1px solid rgba(201,168,76,.35);border-radius:10px;padding:.6rem;min-width:0"><div style="font-size:.72rem;opacity:.7">${c}</div><div style="font-weight:600;overflow-wrap:anywhere">${CURRENCY_SYMBOLS[c]} ${v}</div></div>`;
+  }).join('');
 
   if(currentMetal === 'XAU'){
     renderKaratGrid(weightUnit);
